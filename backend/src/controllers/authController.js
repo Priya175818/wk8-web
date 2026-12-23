@@ -2,12 +2,10 @@ import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 import User from "../models/User.js";
 
-const secure= process.env.NODE_ENV === "production";
-
 const cookieOptions = {
   httpOnly: true, // JavaScript in the browser cannot read this cookie.
-  secure: secure,
-  sameSite: secure? "none":"lax",
+  secure: process.env.NODE_ENV === "production",
+  sameSite:"none",
   maxAge: 24 * 60 * 60 * 1000
 };
 
@@ -90,8 +88,8 @@ export const getMe = async (req, res, next) => {
 export const logout = (req, res) => {
   res.clearCookie("token", {
     httpOnly: true,
-    secure: secure,
-    sameSite: secure? "none":"lax"
+    secure: process.env.NODE_ENV === "production",
+    sameSite:"none"
   });
   return res.status(200).json({ message: "Logged out successfully." });
 };
